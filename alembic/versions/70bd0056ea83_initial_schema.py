@@ -1,18 +1,18 @@
 """initial schema
 
-Revision ID: 625e1ed695b7
+Revision ID: 70bd0056ea83
 Revises: 
-Create Date: 2026-12-15 15:14:50.176140
+Create Date: 2026-12-15 16:11:27.114656
 
 """
 from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
-
+from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
-revision: str = '625e1ed695b7'
+revision: str = '70bd0056ea83'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -83,7 +83,8 @@ def upgrade() -> None:
     op.create_table('historique_status',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('colis_id', sa.Integer(), nullable=False),
-    sa.Column('ancien_statut', sa.Enum('CREE', 'COLLECTE', 'EN_STOCK', 'EN_TRANSIT', 'LIVRE', name='statut_colis'), nullable=True),
+    sa.Column('ancien_statut', postgresql.ENUM('CREE', 'COLLECTE', 'EN_STOCK', 'EN_TRANSIT', 'LIVRE', name='statut_colis', create_type=False), nullable=True),
+    sa.Column('nouveau_statut', postgresql.ENUM('CREE', 'COLLECTE', 'EN_STOCK', 'EN_TRANSIT', 'LIVRE', name='statut_colis', create_type=False), nullable=False),
     sa.Column('timestamp', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.Column('livreur_id', sa.Integer(), nullable=True),
     sa.ForeignKeyConstraint(['colis_id'], ['colis.id'], ondelete='CASCADE'),
@@ -109,4 +110,6 @@ def downgrade() -> None:
     op.drop_index(op.f('ix_destinataires_email'), table_name='destinataires')
     op.drop_table('destinataires')
     op.drop_table('clients_expediteurs')
+    op.execute('DROP TYPE IF EXISTS public.priorite_colis')
+    op.execute('DROP TYPE IF EXISTS public.statut_colis')
     # ### end Alembic commands ###
