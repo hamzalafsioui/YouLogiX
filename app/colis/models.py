@@ -43,9 +43,10 @@ class Colis(Base):
 
     livreur:Mapped[Livreur | None] = relationship(back_populates="colis")
     client_expediteur:Mapped[ClientExpediteur] = relationship(back_populates="colis")
-    destinataire:Mapped[Zone] = relationship(back_populates="colis")
+    destinataire:Mapped[Destinataire] = relationship(back_populates="colis")
+    zone:Mapped[Zone] = relationship(back_populates="colis")
     historique:Mapped[list[HistoriqueStatut]] = relationship(
         back_populates="colis",
         cascade="all, delete-orphan",
-        order_by="HistoriqueStatu.timestamp",
+        order_by="HistoriqueStatut.timestamp",
     )
