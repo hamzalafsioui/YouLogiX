@@ -20,4 +20,4 @@ class Zone(Base):
     code_postal:Mapped[str] = mapped_column(String(10),index = True)
 
     livreurs:Mapped[Livreur] = relationship(back_populates="zone_assignee")
-    Colis:Mapped[list[Colis]] = relationship(back_populates="zone")
+    colis:Mapped[list[Colis]] = relationship(back_populates="zone")
