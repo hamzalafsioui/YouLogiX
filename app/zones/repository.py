@@ -30,7 +30,7 @@ class ZoneRepository:
     ) -> tuple[Sequence[Zone],int]:
         column = SORTABLE_COLUMNS[sort_by]
         ordering = column.asc() if order == SortOrder.ASC else column.desc()
-        total = self.db.scaler(select(func.count()).select_from(Zone)) or 0
+        total = self.db.scalar(select(func.count()).select_from(Zone)) or 0
         items = self.db.scalars(
             select(Zone).order_by(ordering,Zone.id).offset(offset).limit(limit)
         ).all()
