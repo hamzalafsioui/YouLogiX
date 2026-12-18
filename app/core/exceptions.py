@@ -33,6 +33,11 @@ class NotFoundException(AppException):
     status_code = 404
     code = "not_found"
 
+
+class ForbiddenException(AppException):
+    status_code = 403
+    code = "forbidden"
+
 class AlreadyExistsException(AppException):
     status_code = 409
     code = "already_exists"
@@ -61,7 +66,13 @@ class ExternalServiceTimeout(AppException):
     code = "external_service_timeout"
 
 
+class ServiceUnavailableException(AppException):
+    status_code = 503
+    code = "service_unavailable"
+
+
 ERROR_RESPONSES:dict[int | str,dict[str,Any]] = {
+    403: {"model":ErrorResponse,"description":"Forbidden action"},
     404: {"model":ErrorResponse,"description":"Ressource introuvable"},
     409: {"model":ErrorResponse,"description":"Conflit"},
     422: {"model":ErrorResponse,"description":"Data Invalid"},
