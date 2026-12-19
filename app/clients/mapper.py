@@ -11,7 +11,7 @@ def to_client_out(client:ClientExpediteur) -> ClientOut:
         prenom=client.prenom,
         email=client.email,
         telephone=client.telephone,
-        adresse=client.adresse,
+        adresse=client.address,
     )
 
 
