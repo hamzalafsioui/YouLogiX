@@ -15,7 +15,9 @@ class ClientService:
 
     def create(self,data:ClientCreate) -> ClientExpediteur:
         self._ensure_email_available(data.email)
-        client = self.repository.add(ClientExpediteur(**data.model_dump()))
+        payload = data.model_dump()
+        payload["address"] = payload.pop("adresse")
+        client = self.repository.add(ClientExpediteur(**payload))
         self.repository.commit()
         logger.info("ClientExpediteur created id=%s email=%s",client.id,client.email)
         return client
@@ -35,7 +37,9 @@ class ClientService:
         changes = data.model_dump(exclude_unset=True)
         new_email = changes.get("email")
         if new_email is not None and new_email != client.email:
-            self._enure_email_available(new_email)
+            self._ensure_email_available(new_email)
+        if "adresse" in changes:
+            changes["address"] = changes.pop("adresse")
 
         self.repository.update(client,changes)
         self.repository.commit()
