@@ -1,0 +1,334 @@
+<mxfile host="65bd71144e">
+    <diagram id="youlogix-uml-models" name="UML Domain Models">
+        <mxGraphModel dx="800" dy="400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="cls-client" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;" value="ClientExpediteur&#xa;&lt;&lt;table: clients_expediteurs&gt;&gt;" vertex="1">
+                    <mxGeometry height="198" width="270" x="40" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-client-1" parent="cls-client" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ id: int &lt;&lt;PK&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="270" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-client-2" parent="cls-client" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ nom: str(100)" vertex="1">
+                    <mxGeometry height="26" width="270" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-client-3" parent="cls-client" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ prenom: str(100)" vertex="1">
+                    <mxGeometry height="26" width="270" y="94" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-client-4" parent="cls-client" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ email: str(255) &lt;&lt;UQ&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="270" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-client-5" parent="cls-client" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ telephone: str(10)" vertex="1">
+                    <mxGeometry height="26" width="270" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-client-6" parent="cls-client" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ address: str(255)" vertex="1">
+                    <mxGeometry height="26" width="270" y="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-dest" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;" value="Destinataire&#xa;&lt;&lt;table: destinataires&gt;&gt;" vertex="1">
+                    <mxGeometry height="198" width="270" x="40" y="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-dest-1" parent="cls-dest" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ id: int &lt;&lt;PK&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="270" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-dest-2" parent="cls-dest" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ nom: str(100)" vertex="1">
+                    <mxGeometry height="26" width="270" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-dest-3" parent="cls-dest" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ prenom: str(100)" vertex="1">
+                    <mxGeometry height="26" width="270" y="94" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-dest-4" parent="cls-dest" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ email: str(255)? &lt;&lt;IDX&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="270" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-dest-5" parent="cls-dest" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ telephone: str(255)" vertex="1">
+                    <mxGeometry height="26" width="270" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-dest-6" parent="cls-dest" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ adresse: str(255) &lt;&lt;migration&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="270" y="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-zone" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;" value="Zone&#xa;&lt;&lt;table: zones&gt;&gt;" vertex="1">
+                    <mxGeometry height="120" width="270" x="40" y="560" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-zone-1" parent="cls-zone" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ id: int &lt;&lt;PK&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="270" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-zone-2" parent="cls-zone" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ nom: str(100) &lt;&lt;UQ&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="270" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-zone-3" parent="cls-zone" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ code_postal: str(10) &lt;&lt;IDX&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="270" y="94" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;" value="Colis&#xa;&lt;&lt;table: colis | CHECK poids &gt; 0&gt;&gt;" vertex="1">
+                    <mxGeometry height="328" width="320" x="490" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-1" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ id: int &lt;&lt;PK&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-2" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ description: str(500)" vertex="1">
+                    <mxGeometry height="26" width="320" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-3" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ poids: Decimal(10, 2)" vertex="1">
+                    <mxGeometry height="26" width="320" y="94" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-4" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ status: StatutColis &lt;&lt;IDX&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-5" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ priorite: PrioriteColis &lt;&lt;IDX&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-6" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ ville_destination: str(100) &lt;&lt;IDX&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-7" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ created_at: datetime" vertex="1">
+                    <mxGeometry height="26" width="320" y="198" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-8" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ livreur_id: int? &lt;&lt;FK, SET NULL&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="224" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-9" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ client_expediteur_id: int &lt;&lt;FK&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-10" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ destinataire_id: int &lt;&lt;FK&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="276" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-colis-11" parent="cls-colis" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ zone_id: int &lt;&lt;FK&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="302" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-livreur" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;" value="Livreur&#xa;&lt;&lt;table: livreurs&gt;&gt;" vertex="1">
+                    <mxGeometry height="198" width="320" x="490" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-livreur-1" parent="cls-livreur" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ id: int &lt;&lt;PK&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-livreur-2" parent="cls-livreur" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ nom: str(100)" vertex="1">
+                    <mxGeometry height="26" width="320" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-livreur-3" parent="cls-livreur" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ prenom: str(100)" vertex="1">
+                    <mxGeometry height="26" width="320" y="94" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-livreur-4" parent="cls-livreur" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ telephone: str(20)" vertex="1">
+                    <mxGeometry height="26" width="320" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-livreur-5" parent="cls-livreur" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ vehicule: str(100)" vertex="1">
+                    <mxGeometry height="26" width="320" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-livreur-6" parent="cls-livreur" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ zone_assignee_id: int? &lt;&lt;FK, SET NULL&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-hist" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;rounded=1;" value="HistoriqueStatut&#xa;&lt;&lt;table: historique_status&gt;&gt;" vertex="1">
+                    <mxGeometry height="198" width="320" x="1020" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-hist-1" parent="cls-hist" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ id: int &lt;&lt;PK&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-hist-2" parent="cls-hist" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ colis_id: int &lt;&lt;FK CASCADE, IDX&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-hist-3" parent="cls-hist" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ ancien_statut: StatutColis?" vertex="1">
+                    <mxGeometry height="26" width="320" y="94" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-hist-4" parent="cls-hist" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ nouveau_statut: StatutColis" vertex="1">
+                    <mxGeometry height="26" width="320" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-hist-5" parent="cls-hist" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ timestamp: datetime" vertex="1">
+                    <mxGeometry height="26" width="320" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-hist-6" parent="cls-hist" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ livreur_id: int? &lt;&lt;FK, SET NULL&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="320" y="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-statut" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;" value="&lt;&lt;enumeration&gt;&gt;&#xa;StatutColis" vertex="1">
+                    <mxGeometry height="172" width="260" x="1050" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-statut-1" parent="enum-statut" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="CREE = &quot;cree&quot;" vertex="1">
+                    <mxGeometry height="26" width="260" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-statut-2" parent="enum-statut" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="COLLECTE = &quot;collect&quot;" vertex="1">
+                    <mxGeometry height="26" width="260" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-statut-3" parent="enum-statut" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="EN_STOCK = &quot;en_stock&quot;" vertex="1">
+                    <mxGeometry height="26" width="260" y="94" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-statut-4" parent="enum-statut" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="EN_TRANSIT = &quot;en_transit&quot;" vertex="1">
+                    <mxGeometry height="26" width="260" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-statut-5" parent="enum-statut" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="LIVRE = &quot;livre&quot;" vertex="1">
+                    <mxGeometry height="26" width="260" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-priorite" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;" value="&lt;&lt;enumeration&gt;&gt;&#xa;PrioriteColis" vertex="1">
+                    <mxGeometry height="94" width="260" x="1040" y="529" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-priorite-1" parent="enum-priorite" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="NORMAL = &quot;normale&quot;" vertex="1">
+                    <mxGeometry height="26" width="260" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-priorite-2" parent="enum-priorite" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="URGENTE = &quot;urgente&quot;" vertex="1">
+                    <mxGeometry height="26" width="260" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-box" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=28;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;rounded=1;" value="UML Relationships Legend" vertex="1">
+                    <mxGeometry height="140" width="320" x="1020" y="670" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-comp" parent="legend-box" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;" value="Composition (CASCADE / owns lifecycle)" vertex="1">
+                    <mxGeometry height="22" width="230" x="80" y="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-comp-line" edge="1" parent="legend-box" style="endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;startSize=12;strokeWidth=1.5;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="14" y="45" as="sourcePoint"/>
+                        <mxPoint x="72" y="45" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend-agg" parent="legend-box" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;" value="Aggregation (shared / SET NULL)" vertex="1">
+                    <mxGeometry height="22" width="230" x="80" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-agg-line" edge="1" parent="legend-box" style="endArrow=open;endFill=0;startArrow=diamondThin;startFill=0;startSize=12;strokeWidth=1.5;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="14" y="71" as="sourcePoint"/>
+                        <mxPoint x="72" y="71" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend-assoc" parent="legend-box" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;" value="Association (foreign key reference)" vertex="1">
+                    <mxGeometry height="22" width="230" x="80" y="86" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-assoc-line" edge="1" parent="legend-box" style="endArrow=open;endFill=0;strokeWidth=1.5;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="14" y="97" as="sourcePoint"/>
+                        <mxPoint x="72" y="97" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend-dep" parent="legend-box" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;" value="Dependency (&lt;&lt;uses&gt;&gt; enumeration)" vertex="1">
+                    <mxGeometry height="22" width="230" x="80" y="112" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-dep-line" edge="1" parent="legend-box" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1.5;" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="14" y="123" as="sourcePoint"/>
+                        <mxPoint x="72" y="123" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-client-colis" edge="1" parent="1" source="cls-client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="cls-colis" value="sends">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-client-colis-m1" connectable="0" parent="rel-client-colis" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+                    <mxGeometry relative="1" x="-0.82" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-client-colis-m2" connectable="0" parent="rel-client-colis" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.82" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-dest-colis" edge="1" parent="1" source="cls-dest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.55;entryDx=0;entryDy=0;" target="cls-colis" value="receives">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="370" y="393"/>
+                            <mxPoint x="370" y="225"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-dest-colis-m1" connectable="0" parent="rel-dest-colis" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+                    <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-dest-colis-m2" connectable="0" parent="rel-dest-colis" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-zone-colis" edge="1" parent="1" source="cls-zone" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endFill=0;strokeWidth=1.5;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.82;entryDx=0;entryDy=0;" target="cls-colis" value="contains (zone)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="410" y="592"/>
+                            <mxPoint x="410" y="315"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-zone-colis-m1" connectable="0" parent="rel-zone-colis" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+                    <mxGeometry relative="1" x="-0.88" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-zone-colis-m2" connectable="0" parent="rel-zone-colis" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.88" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-zone-livreur" edge="1" parent="1" source="cls-zone" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endFill=0;strokeWidth=1.5;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.63;entryDx=0;entryDy=0;" target="cls-livreur" value="zone_assignee (SET NULL)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-zone-livreur-m1" connectable="0" parent="rel-zone-livreur" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..1" vertex="1">
+                    <mxGeometry relative="1" x="-0.78" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-zone-livreur-m2" connectable="0" parent="rel-zone-livreur" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.78" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-livreur-colis" edge="1" parent="1" source="cls-livreur" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endFill=0;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cls-colis" value="delivers (SET NULL)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-livreur-colis-m1" connectable="0" parent="rel-livreur-colis" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..1" vertex="1">
+                    <mxGeometry relative="1" x="-0.76" y="16" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-livreur-colis-m2" connectable="0" parent="rel-livreur-colis" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.76" y="16" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-colis-hist" edge="1" parent="1" source="cls-colis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;strokeWidth=1.5;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cls-hist" value="historique (CASCADE)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-colis-hist-m1" connectable="0" parent="rel-colis-hist" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+                    <mxGeometry relative="1" x="-0.82" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-colis-hist-m2" connectable="0" parent="rel-colis-hist" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1..*" vertex="1">
+                    <mxGeometry relative="1" x="0.82" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-livreur-hist" edge="1" parent="1" source="cls-livreur" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="cls-hist" value="recorded_by (SET NULL)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="950" y="623"/>
+                            <mxPoint x="950" y="280"/>
+                            <mxPoint x="1100" y="280"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-livreur-hist-m1" connectable="0" parent="rel-livreur-hist" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..1" vertex="1">
+                    <mxGeometry relative="1" x="-0.88" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-livreur-hist-m2" connectable="0" parent="rel-livreur-hist" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+                    <mxGeometry relative="1" x="0.88" y="14" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="dep-colis-statut" edge="1" parent="1" source="cls-colis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="enum-statut" value="&lt;&lt;uses&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="900" y="258"/>
+                            <mxPoint x="900" y="399"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="dep-hist-statut" edge="1" parent="1" source="cls-hist" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="enum-statut" value="&lt;&lt;uses&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep-colis-priorite" edge="1" parent="1" source="cls-colis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="enum-priorite" value="&lt;&lt;uses&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="870" y="326"/>
+                            <mxPoint x="870" y="580"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
