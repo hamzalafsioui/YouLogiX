@@ -26,3 +26,6 @@ htmlcov/
 *.log
 .DS_Store
 Thumbs.db
+
+# Local LLM weights (too large for Git; packaged via Docker)
+llm/model/
