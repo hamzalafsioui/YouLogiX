@@ -166,3 +166,9 @@ pytest -q
 Test coverage in `tests/`:
 * `tests/test_colis_rules.py`: Lifecycle transitions, self-transitions, skipping steps, backward transitions, and final `livre` state.
 * `tests/test_chatbot.py`: OpenAI & Ollama payload/response parsing, history ordering, `504` timeout, `502` upstream/connection/malformed errors without secret leaks, `503` unconfigured state, and `422` input validation.
+
+## Chatbot Example Request
+
+```powershell
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/chatbot/ask" -ContentType "application/json" -Body '{"question": "What does the en_stock status mean?"}'
+```
