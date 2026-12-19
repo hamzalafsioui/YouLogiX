@@ -16,7 +16,8 @@ class Destinataire(Base):
     id:Mapped[int] = mapped_column(primary_key=True)
     nom:Mapped[str] = mapped_column(String(100))
     prenom:Mapped[str] = mapped_column(String(100))
-    email:Mapped[str] = mapped_column(String(255),index=True)
-    telephone:Mapped[str] = mapped_column(String(255))
+    email: Mapped[str | None] = mapped_column(String(255), index=True, nullable=True)
+    telephone: Mapped[str] = mapped_column(String(255))
+    adresse: Mapped[str] = mapped_column(String(255))
 
     colis:Mapped[list[Colis]] = relationship(back_populates="destinataire")
