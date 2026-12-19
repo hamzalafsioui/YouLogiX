@@ -16,5 +16,23 @@ services:
       retries: 5
     restart: unless-stopped
 
+  llm:
+    build:
+      context: ./llm
+    image: ${LLM_DOCKER_IMAGE:-hamzalafsioui1/youlogix-llm:latest}
+    environment:
+      SERVED_MODEL_NAME: ${LLM_MODEL:-qwen2.5-1.5b-ecommerce}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_DTYPE: ${LLM_DTYPE:-bfloat16}
+    ports:
+      - "${LLM_PORT:-8001}:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
 volumes:
   postgres_data:
