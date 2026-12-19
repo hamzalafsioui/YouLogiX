@@ -6,6 +6,7 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 logger = logging.getLogger(__name__)
@@ -102,6 +103,17 @@ def register_exception_handlers(app:FastAPI) -> None:
         request: Request, exc: StarletteHTTPException
     ) -> JSONResponse:
         return _error(exc.status_code, "http_error", str(exc.detail))
+
+    @app.exception_handler(IntegrityError)
+    async def handle_integrity(request: Request, exc: IntegrityError) -> JSONResponse:
+        logger.warning(
+            "Integrity error on %s %s: %s", request.method, request.url.path, exc.orig
+        )
+        return _error(
+            409,
+            "integrity_error",
+            "Operation violates a data integrity constraint.",
+        )
 
     @app.exception_handler(Exception)
     async def handle_unexpected(request: Request, exc: Exception) -> JSONResponse:
