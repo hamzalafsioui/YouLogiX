@@ -10,9 +10,12 @@ class Settings(BaseSettings):
     app_name:str = "YouLogiX"
     database_url:str
     llm_api_url:str = ""
-    llms_api_key:str = ""
-    llm_timeout_seconds:float=20.0
-    log_level:str="INFO"
+    llm_api_key:str = ""
+    llm_model:str = "qwen2.5-1.5b-ecommerce"
+    llm_timeout_seconds:float = 120.0
+    llm_max_tokens:int = 120
+    llm_temperature:float = 0.2
+    log_level:str = "INFO"
 
 
 @lru_cache
