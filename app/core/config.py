@@ -9,6 +9,9 @@ class Settings(BaseSettings):
 
     app_name:str = "YouLogiX"
     database_url:str
+    jwt_secret_key:str
+    jwt_algorithm:str = "HS256"
+    jwt_access_token_expire_minutes:int = 30
     llm_api_url:str = ""
     llm_api_key:str = ""
     llm_model:str = "qwen2.5-1.5b-ecommerce"
