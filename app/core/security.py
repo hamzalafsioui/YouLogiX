@@ -34,9 +34,34 @@ def create_access_token(
         "role": role.value,
         "exp": expire,
     }
-
+    
     return jwt.encode(
         payload,
         settings.jwt_secret_key,
         algorithm=settings.jwt_algorithm,
     )
+
+
+def decode_access_token(token: str, settings: Settings) -> dict[str, Any]:
+    """Decode and validate a JWT access token, raising 401 on any failure."""
+    
+    try:
+        payload = jwt.decode(
+            token,
+            settings.jwt_secret_key,
+            algorithms=[settings.jwt_algorithm],
+            options={"require": ["sub", "role", "exp"]},
+        )
+    except jwt.ExpiredSignatureError as exc:
+        raise UnauthorizedException("Access token has expired") from exc
+    except jwt.InvalidTokenError as exc:
+        raise UnauthorizedException("Invalid access token") from exc
+
+    if not isinstance(payload.get("sub"), str) or not payload["sub"].isdigit():
+        raise UnauthorizedException("Invalid token subject")
+    try:
+        RoleUtilisateur(payload.get("role"))
+    except ValueError as exc:
+        raise UnauthorizedException("Invalid token role") from exc
+
+    return payload
