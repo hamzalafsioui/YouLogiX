@@ -35,6 +35,11 @@ class NotFoundException(AppException):
     code = "not_found"
 
 
+class UnauthorizedException(AppException):
+    status_code = 401
+    code = "unauthorized"
+
+
 class ForbiddenException(AppException):
     status_code = 403
     code = "forbidden"
@@ -73,6 +78,7 @@ class ServiceUnavailableException(AppException):
 
 
 ERROR_RESPONSES:dict[int | str,dict[str,Any]] = {
+    401: {"model":ErrorResponse,"description":"Authentication required"},
     403: {"model":ErrorResponse,"description":"Forbidden action"},
     404: {"model":ErrorResponse,"description":"Ressource introuvable"},
     409: {"model":ErrorResponse,"description":"Conflit"},
