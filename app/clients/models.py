@@ -7,6 +7,7 @@ from sqlalchemy.orm import Mapped,mapped_column,relationship
 from app.core.database import Base
 
 if TYPE_CHECKING:
+    from app.auth.models import Utilisateur
     from app.colis.models import Colis
 
 
@@ -21,3 +22,6 @@ class ClientExpediteur(Base):
     address: Mapped[str] = mapped_column(String(255))
 
     colis: Mapped[list[Colis]] = relationship(back_populates="client_expediteur")
+    utilisateur: Mapped[Utilisateur | None] = relationship(
+        back_populates="client_expediteur", uselist=False
+    )
