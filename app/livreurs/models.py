@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
 
 if TYPE_CHECKING:
+    from app.auth.models import Utilisateur
     from app.colis.models import Colis
     from app.zones.models import Zone
 
@@ -25,3 +26,6 @@ class Livreur(Base):
 
     zone_assignee: Mapped[Zone | None] = relationship(back_populates="livreurs")
     colis: Mapped[list[Colis]] = relationship(back_populates="livreur")
+    utilisateur: Mapped[Utilisateur | None] = relationship(
+        back_populates="livreur", uselist=False
+    )
