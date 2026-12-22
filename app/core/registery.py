@@ -1,3 +1,4 @@
+from app.auth.models import Utilisateur
 from app.clients.models import ClientExpediteur
 from app.colis.models import Colis
 from app.destinataires.models import Destinataire
