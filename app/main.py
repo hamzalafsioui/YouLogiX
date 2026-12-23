@@ -3,6 +3,7 @@ from app.core import registery
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
+from app.auth.router import router as auth_router
 from app.chatbot.router import router as chatbot_router
 from app.colis.livreur_router import router as livreur_colis_router
 from app.colis.router import router as colis_router
@@ -22,6 +23,7 @@ app = FastAPI(
 )
 
 register_exception_handlers(app)
+app.include_router(auth_router)
 app.include_router(zones_router)
 app.include_router(clients_router)
 app.include_router(destinataires_router)
