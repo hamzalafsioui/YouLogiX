@@ -64,3 +64,9 @@ class ColisOut(BaseModel):
     client_expediteur: PersonneResume
     destinataire: PersonneResume
     livreur: PersonneResume | None
+
+
+class PublicColisStatutOut(BaseModel):
+    statut: StatutColis
+    derniere_mise_a_jour: datetime
+    ville_destination: str
