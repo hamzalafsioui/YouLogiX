@@ -2,6 +2,8 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends
 
+from app.auth.dependencies import require_roles
+from app.auth.enums import RoleUtilisateur
 from app.core.exceptions import ERROR_RESPONSES
 from app.core.pagination import Page, PaginationParams, SortOrder, get_pagination
 from app.historique.dependencies import get_historique_service
@@ -13,6 +15,7 @@ router = APIRouter(
     prefix="/colis/{colis_id}/historique",
     tags=["Historique"],
     responses=ERROR_RESPONSES,
+    dependencies=[Depends(require_roles(RoleUtilisateur.GESTIONNAIRE))],
 )
 
 
