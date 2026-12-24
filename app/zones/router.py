@@ -1,6 +1,8 @@
 from typing import Literal
 from fastapi import APIRouter,Depends,status, Response
 
+from app.auth.dependencies import require_roles
+from app.auth.enums import RoleUtilisateur
 from app.core.exceptions import ERROR_RESPONSES
 from app.core.pagination import Page,PaginationParams,SortOrder,get_pagination
 from app.zones.dependencies import get_zone_service
@@ -8,7 +10,12 @@ from app.zones.mapper import to_zone_out,to_zone_page
 from app.zones.schemas import ZoneCreate,ZoneOut,ZoneUpdate
 from app.zones.service import ZoneService
 
-router = APIRouter(prefix="/zones",tags=["Zones"],responses=ERROR_RESPONSES)
+router = APIRouter(
+    prefix="/zones",
+    tags=["Zones"],
+    responses=ERROR_RESPONSES,
+    dependencies=[Depends(require_roles(RoleUtilisateur.GESTIONNAIRE))],
+)
 
 
 @router.post("",response_model=ZoneOut,status_code = status.HTTP_201_CREATED,summary="Cree une zone")
