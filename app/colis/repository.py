@@ -1,12 +1,15 @@
 from collections.abc import Sequence
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import ColumnElement, func, select
 from sqlalchemy.orm import Session, joinedload
 
+from app.colis.enums import StatutColis
 from app.colis.filters import ColisFilters
 from app.colis.models import Colis
 from app.core.pagination import SortOrder
+from app.historique.models import HistoriqueStatut
 
 SORTABLE_COLUMNS = {
     "id": Colis.id,
@@ -55,6 +58,26 @@ class ColisRepository:
         return self.db.scalar(
             select(Colis).options(*_LOAD_RELATIONS).where(Colis.id == colis_id)
         )
+
+    def get_public_status(
+        self, colis_id: int
+    ) -> tuple[StatutColis, datetime, str] | None:
+        row = self.db.execute(
+            select(Colis.status, Colis.created_at, Colis.ville_destination).where(
+                Colis.id == colis_id
+            )
+        ).one_or_none()
+        if row is None:
+            return None
+
+        status_val, created_at, ville_destination = row
+        last_update = self.db.scalar(
+            select(HistoriqueStatut.timestamp)
+            .where(HistoriqueStatut.colis_id == colis_id)
+            .order_by(HistoriqueStatut.timestamp.desc(), HistoriqueStatut.id.desc())
+            .limit(1)
+        )
+        return status_val, last_update or created_at, ville_destination
 
     def get_for_update(self, colis_id: int) -> Colis | None:
         """Row lock. No JOIN: PostgreSQL refuses FOR UPDATE on an outer join."""
