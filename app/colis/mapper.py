@@ -1,8 +1,10 @@
 from collections.abc import Sequence
+from datetime import datetime
 
 from app.clients.models import ClientExpediteur
+from app.colis.enums import StatutColis
 from app.colis.models import Colis
-from app.colis.schemas import ColisOut, PersonneResume
+from app.colis.schemas import ColisOut, PersonneResume, PublicColisStatutOut
 from app.core.pagination import Page, PaginationParams, build_page
 from app.destinataires.models import Destinataire
 from app.livreurs.models import Livreur
@@ -33,3 +35,13 @@ def to_colis_page(
     items: Sequence[Colis], total: int, params: PaginationParams
 ) -> Page[ColisOut]:
     return build_page([to_colis_out(c) for c in items], total, params)
+
+
+def to_public_colis_statut_out(
+    statut: StatutColis, derniere_mise_a_jour: datetime, ville_destination: str
+) -> PublicColisStatutOut:
+    return PublicColisStatutOut(
+        statut=statut,
+        derniere_mise_a_jour=derniere_mise_a_jour,
+        ville_destination=ville_destination,
+    )
