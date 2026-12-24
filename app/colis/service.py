@@ -1,6 +1,7 @@
 import dataclasses
 import logging
 from collections.abc import Sequence
+from datetime import datetime
 
 from app.auth.enums import RoleUtilisateur
 from app.auth.models import Utilisateur
@@ -94,6 +95,12 @@ class ColisService:
         ):
             raise ForbiddenException("You cannot access another client's colis")
         return colis
+
+    def get_public_status(self, colis_id: int) -> tuple[StatutColis, datetime, str]:
+        result = self.repository.get_public_status(colis_id)
+        if result is None:
+            raise NotFoundException(f"Colis {colis_id} not found")
+        return result
 
     def list_colis(
         self,
