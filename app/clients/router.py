@@ -1,6 +1,8 @@
 from typing import Literal
 from fastapi import APIRouter,Depends,Query,Response,status
 
+from app.auth.dependencies import require_roles
+from app.auth.enums import RoleUtilisateur
 from app.clients.dependencies import get_client_service
 from app.clients.mapper import to_client_out,to_client_page
 from app.clients.schemas import ClientCreate,ClientOut,ClientUpdate
@@ -9,7 +11,10 @@ from app.core.exceptions import ERROR_RESPONSES
 from app.core.pagination import Page,PaginationParams,SortOrder,get_pagination
 
 router = APIRouter(
-    prefix="/clients",tags=["Client Expediteurs"],responses=ERROR_RESPONSES
+    prefix="/clients",
+    tags=["Client Expediteurs"],
+    responses=ERROR_RESPONSES,
+    dependencies=[Depends(require_roles(RoleUtilisateur.GESTIONNAIRE))],
 )
 
 
