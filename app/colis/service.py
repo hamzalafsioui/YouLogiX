@@ -2,6 +2,8 @@ import dataclasses
 import logging
 from collections.abc import Sequence
 
+from app.auth.enums import RoleUtilisateur
+from app.auth.models import Utilisateur
 from app.clients.repository import ClientRepository
 from app.colis.enums import StatutColis
 from app.colis.filters import ColisFilters
@@ -44,7 +46,18 @@ class ColisService:
 
     # ---------- create / read ----------
 
-    def create(self, data: ColisCreate) -> Colis:
+    def create(
+        self, data: ColisCreate, current_user: Utilisateur | None = None
+    ) -> Colis:
+        if (
+            current_user is not None
+            and current_user.role == RoleUtilisateur.CLIENT_EXPEDITEUR
+            and data.client_expediteur_id != current_user.client_expediteur_id
+        ):
+            raise ForbiddenException(
+                "You can only create colis for your own client account"
+            )
+
         self._ensure_client_exists(data.client_expediteur_id)
         self._ensure_destinataire_exists(data.destinataire_id)
         self._ensure_zone_exists(data.zone_id)
@@ -68,10 +81,18 @@ class ColisService:
         )
         return colis
 
-    def get(self, colis_id: int) -> Colis:
+    def get(
+        self, colis_id: int, current_user: Utilisateur | None = None
+    ) -> Colis:
         colis = self.repository.get(colis_id)
         if colis is None:
             raise NotFoundException(f"Colis {colis_id} not found")
+        if (
+            current_user is not None
+            and current_user.role == RoleUtilisateur.CLIENT_EXPEDITEUR
+            and colis.client_expediteur_id != current_user.client_expediteur_id
+        ):
+            raise ForbiddenException("You cannot access another client's colis")
         return colis
 
     def list_colis(
@@ -80,7 +101,20 @@ class ColisService:
         params: PaginationParams,
         sort_by: str,
         order: SortOrder,
+        current_user: Utilisateur | None = None,
     ) -> tuple[Sequence[Colis], int]:
+        if (
+            current_user is not None
+            and current_user.role == RoleUtilisateur.CLIENT_EXPEDITEUR
+        ):
+            if (
+                filters.client_expediteur_id is not None
+                and filters.client_expediteur_id != current_user.client_expediteur_id
+            ):
+                raise ForbiddenException("You cannot view another client's colis")
+            filters = dataclasses.replace(
+                filters, client_expediteur_id=current_user.client_expediteur_id
+            )
         return self.repository.get_page(
             filters=filters,
             offset=params.offset,
@@ -96,7 +130,14 @@ class ColisService:
         params: PaginationParams,
         sort_by: str,
         order: SortOrder,
+        current_user: Utilisateur | None = None,
     ) -> tuple[Sequence[Colis], int]:
+        if (
+            current_user is not None
+            and current_user.role == RoleUtilisateur.LIVREUR
+            and current_user.livreur_id != livreur_id
+        ):
+            raise ForbiddenException("You can only view your own assigned colis")
         self._ensure_livreur_exists(livreur_id)
         scoped = dataclasses.replace(filters, livreur_id=livreur_id)
         return self.list_colis(scoped, params, sort_by, order)
@@ -174,8 +215,18 @@ class ColisService:
         return self._apply_transition(colis, nouveau_statut)
 
     def change_status_as_livreur(
-        self, livreur_id: int, colis_id: int, nouveau_statut: StatutColis
+        self,
+        livreur_id: int,
+        colis_id: int,
+        nouveau_statut: StatutColis,
+        current_user: Utilisateur | None = None,
     ) -> Colis:
+        if (
+            current_user is not None
+            and current_user.role == RoleUtilisateur.LIVREUR
+            and current_user.livreur_id != livreur_id
+        ):
+            raise ForbiddenException("You can only update your own assigned colis")
         self._ensure_livreur_exists(livreur_id)
         colis = self._get_for_update(colis_id)
         if colis.livreur_id != livreur_id:
