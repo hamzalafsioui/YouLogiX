@@ -2,6 +2,8 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, Query, Response, status
 
+from app.auth.dependencies import require_roles
+from app.auth.enums import RoleUtilisateur
 from app.core.exceptions import ERROR_RESPONSES
 from app.core.pagination import Page, PaginationParams, SortOrder, get_pagination
 from app.destinataires.dependencies import get_destinataire_service
@@ -14,7 +16,10 @@ from app.destinataires.schemas import (
 from app.destinataires.service import DestinataireService
 
 router = APIRouter(
-    prefix="/destinataires", tags=["Destinataires"], responses=ERROR_RESPONSES
+    prefix="/destinataires",
+    tags=["Destinataires"],
+    responses=ERROR_RESPONSES,
+    dependencies=[Depends(require_roles(RoleUtilisateur.GESTIONNAIRE))],
 )
 
 
