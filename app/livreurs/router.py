@@ -2,6 +2,8 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, Query, Response, status
 
+from app.auth.dependencies import require_roles
+from app.auth.enums import RoleUtilisateur
 from app.core.exceptions import ERROR_RESPONSES
 from app.core.pagination import Page, PaginationParams, SortOrder, get_pagination
 from app.livreurs.dependencies import get_livreur_service
@@ -9,7 +11,12 @@ from app.livreurs.mapper import to_livreur_out, to_livreur_page
 from app.livreurs.schemas import LivreurCreate, LivreurOut, LivreurUpdate
 from app.livreurs.service import LivreurService
 
-router = APIRouter(prefix="/livreurs", tags=["Livreurs"], responses=ERROR_RESPONSES)
+router = APIRouter(
+    prefix="/livreurs",
+    tags=["Livreurs"],
+    responses=ERROR_RESPONSES,
+    dependencies=[Depends(require_roles(RoleUtilisateur.GESTIONNAIRE))],
+)
 
 
 @router.post(
