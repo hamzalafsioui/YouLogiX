@@ -34,5 +34,36 @@ services:
       start_period: 30s
     restart: unless-stopped
 
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: youlogix-api:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_NAME: ${APP_NAME:-YouLogiX}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-youlogix}:${POSTGRES_PASSWORD:-youlogix}@postgres:5432/${POSTGRES_DB:-youlogix}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-use-a-long-random-secret-key}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_ACCESS_TOKEN_EXPIRE_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      LLM_API_URL: ${COMPOSE_LLM_API_URL:-http://llm:8001/v1/chat/completions}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5-1.5b-ecommerce}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-120}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-120}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.2}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
 volumes:
   postgres_data:
