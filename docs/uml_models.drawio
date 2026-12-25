@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="youlogix-uml-models" name="UML Domain Models">
-        <mxGraphModel dx="800" dy="400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+        <mxGraphModel dx="800" dy="400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1060" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -327,6 +327,85 @@
                             <mxPoint x="870" y="580"/>
                         </Array>
                     </mxGeometry>
+                </mxCell>
+                <mxCell id="cls-user" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;rounded=1;" value="Utilisateur&#xa;&lt;&lt;table: utilisateurs&gt;&gt;" vertex="1">
+                    <mxGeometry height="250" width="300" x="40" y="750" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-user-1" parent="cls-user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ id: int &lt;&lt;PK&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="300" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-user-2" parent="cls-user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ email: str(255) &lt;&lt;UQ, IDX&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="300" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-user-3" parent="cls-user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ mot_de_passe_hash: str(255)" vertex="1">
+                    <mxGeometry height="26" width="300" y="94" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-user-4" parent="cls-user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ role: RoleUtilisateur &lt;&lt;IDX&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="300" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-user-5" parent="cls-user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ actif: bool = true" vertex="1">
+                    <mxGeometry height="26" width="300" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-user-6" parent="cls-user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ created_at: datetime" vertex="1">
+                    <mxGeometry height="26" width="300" y="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-user-7" parent="cls-user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ client_expediteur_id: int? &lt;&lt;FK, UQ, SET NULL&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="300" y="198" as="geometry"/>
+                </mxCell>
+                <mxCell id="cls-user-8" parent="cls-user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ livreur_id: int? &lt;&lt;FK, UQ, SET NULL&gt;&gt;" vertex="1">
+                    <mxGeometry height="26" width="300" y="224" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-role" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;" value="&lt;&lt;enumeration&gt;&gt;&#xa;RoleUtilisateur" vertex="1">
+                    <mxGeometry height="120" width="260" x="490" y="790" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-role-1" parent="enum-role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="GESTIONNAIRE" vertex="1">
+                    <mxGeometry height="26" width="260" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-role-2" parent="enum-role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="LIVREUR" vertex="1">
+                    <mxGeometry height="26" width="260" y="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="enum-role-3" parent="enum-role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="CLIENT_EXPEDITEUR" vertex="1">
+                    <mxGeometry height="26" width="260" y="94" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-user-client" edge="1" parent="1" source="cls-user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.5;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cls-client" value="profile (SET NULL)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="15" y="838"/>
+                            <mxPoint x="15" y="139"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-user-client-m1" connectable="0" parent="rel-user-client" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..1" vertex="1">
+                    <mxGeometry relative="1" x="-0.88" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-user-client-m2" connectable="0" parent="rel-user-client" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..1" vertex="1">
+                    <mxGeometry relative="1" x="0.88" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-user-livreur" edge="1" parent="1" source="cls-user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeWidth=1.5;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cls-livreur" value="profile (SET NULL)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="420" y="813"/>
+                            <mxPoint x="420" y="750"/>
+                            <mxPoint x="650" y="750"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-user-livreur-m1" connectable="0" parent="rel-user-livreur" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..1" vertex="1">
+                    <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-user-livreur-m2" connectable="0" parent="rel-user-livreur" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..1" vertex="1">
+                    <mxGeometry relative="1" x="0.85" y="16" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="dep-user-role" edge="1" parent="1" source="cls-user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="enum-role" value="&lt;&lt;uses&gt;&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
