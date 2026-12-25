@@ -1,9 +1,9 @@
 import pytest
 
 from app.colis.enums import StatutColis
-from app.colis.rules import is_transition_allowed
+from app.colis.rules import describe_next_statuts, is_transition_allowed
 
-LIFECYCLE = list(StatutColis)  # declaration order = lifecycle order
+LIFECYCLE = list(StatutColis)
 
 
 def test_each_step_forward_is_allowed() -> None:
@@ -26,3 +26,8 @@ def test_going_backwards_is_refused() -> None:
 
 def test_delivered_is_final() -> None:
     assert all(not is_transition_allowed(StatutColis.LIVRE, s) for s in LIFECYCLE)
+    assert describe_next_statuts(StatutColis.LIVRE) == "none (final status)"
+
+
+def test_describe_next_statuts_returns_next_step() -> None:
+    assert describe_next_statuts(StatutColis.CREE) == "collect"
