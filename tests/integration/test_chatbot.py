@@ -14,6 +14,7 @@ Handler = Callable[[httpx.Request], httpx.Response]
 
 SETTINGS = Settings(
     database_url="postgresql+psycopg2://x:x@localhost/x",
+    jwt_secret_key="test-secret-key-with-at-least-32-bytes-len",
     llm_api_url="http://llm.test/v1/chat/completions",
     llm_api_key="secret-key",
     llm_model="qwen2.5-1.5b-ecommerce",
